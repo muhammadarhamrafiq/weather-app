@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App - Your Personal Weather Companion</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <main class="container">
+        <div class="weather-icon">🌤️</div>
+        <h1>Weather App</h1>
+        <p class="subtitle">Discover the weather in your area with beautiful, real-time updates</p>
+        
+        <form class="weather-form" id="weatherForm">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    name="location" 
+                    id="location" 
+                    class="form-input"
+                    placeholder="Enter city name or zip code" 
+                    required
+                    autocomplete="off"
+                >
+            </div>
+            
+            <div class="select-wrapper">
+                <select name="unit" id="unit" class="form-select">
+                    <option value="metric" selected>metric</option>
+                    <option value="us">us</option>
+                    <option value="uk">uk</option>
+                    <option value="base">base (scientific units)</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="submit-btn">
+                <span>Get Weather</span>
+            </button>
+        </form>
+
+        <!-- Loading State -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <!-- Weather Result -->
+        <div class="weather-result" id="weatherResult">
+            <div class="weather-location" id="weatherLocation"></div>
+            <div class="weather-temp" id="weatherTemp"></div>
+            <div class="weather-description" id="weatherDescription"></div>
+            
+            <div class="weather-details">
+                <div class="weather-detail">
+                    <div class="detail-label">Feels Like</div>
+                    <div class="detail-value" id="feelsLike">--</div>
+                </div>
+                <div class="weather-detail">
+                    <div class="detail-label">Humidity</div>
+                    <div class="detail-value" id="humidity">--</div>
+                </div>
+                <div class="weather-detail">
+                    <div class="detail-label">Wind Speed</div>
+                    <div class="detail-value" id="windSpeed">--</div>
+                </div>
+                <div class="weather-detail">
+                    <div class="detail-label">Pressure</div>
+                    <div class="detail-value" id="pressure">--</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <p>Unable to fetch weather data. Please check the location and try again.</p>
+        </div>
+    </main>
+    
+    <script src="app.js"></script>
+</body>
+</html>
